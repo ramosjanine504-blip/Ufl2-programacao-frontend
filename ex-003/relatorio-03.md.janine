@@ -1,0 +1,15 @@
+1. for ou while
+Resposta: 
+Usámos o ciclo for na tabuada porque já sabemos quantas vezes queremos repetir as operações. No mealheiro usamos o while porque não sabemos quantas vezes será necessário repetir até atingir o valor pretendido.
+2. do...while
+Resposta:
+ O do...while é o ciclo certo porque executa primeiro as instruções e só depois verifica a condição. Assim, conseguimos perguntar pelo menos uma vez e continuar a perguntar até receber uma resposta válida.
+3. return
+Resposta: 
+A função mostrarTabuada serve para apresentar os resultados no ecrã ou na consola, enquanto a função somarTabuada utiliza o return para devolver o resultado. Uma função deve devolver um valor quando precisamos de utilizar esse resultado noutras operações ou funções.
+4. Ciclo infinito
+Resposta: 
+Se não tratássemos a opção Cancelar no pedirNumeroPositivo, o programa poderia entrar num ciclo infinito. Isso aconteceria porque, ao carregar em Cancelar, o programa não receberia um número válido e continuaria a repetir a pergunta sem conseguir terminar corretamente.
+5. Âmbito
+Resposta:
+ Não podemos utilizar a variável total fora da função diasParaPoupar, porque ela foi criada dentro dessa função com let ou const. Por isso, é uma variável local e só pode ser utilizada dentro da função onde foi declarada.

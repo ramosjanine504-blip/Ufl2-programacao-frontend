@@ -1,0 +1,208 @@
+ case "email":
+            return validarEmail(campo.value);
+
+        case "telefone":
+            return validarTelefone(campo.value);
+
+        case "data":
+            return validarData(campo.value);
+
+        case "adultos":
+            return validarAdultos(campo.value);
+
+        case "criancas":
+            return validarCriancas(
+                campo.value,
+                campoAdultos.value
+            );
+
+        case "encontros":
+            return validarPontoEncontro(campo.value);
+
+        case "termos":
+            return validarCondicoes(campo.checked);
+
+        default:
+            return "";
+    }
+}
+
+// 6. MOSTRAR OS ERROS
+function mostrarErro(campo, erro) {
+    const paragrafo = document.querySelector(`#erro-${campo.id}`);
+
+    if (!paragrafo) return;
+
+    paragrafo.textContent = erro;
+
+    if (erro !== "") {
+        campo.setAttribute("aria-invalid", "true");
+    } else {
+        campo.removeAttribute("aria-invalid");
+    }
+}
+
+// 7. VALIDAR TODOS OS CAMPOS
+function validarTodos() {
+    let primeiroErro = null;
+
+    campos.forEach((campo) => {
+        const erro = obterErro(campo);
+
+        mostrarErro(campo, erro);
+
+        if (erro !== "" && primeiroErro === null) {
+            primeiroErro = campo;
+        }
+    });
+
+    if (primeiroErro !== null) {
+        primeiroErro.focus();
+        return false;
+    }
+
+    return true;
+}
+
+// 8. ATUALIZAR PREÇO
+function atualizarPreco() {
+    const adultos = Number(campoAdultos.value);
+    const criancas = Number(campoCriancas.value);
+
+    if (
+        campoAdultos.value === "" ||
+        campoCriancas.value === "" ||
+        validarAdultos(campoAdultos.value) !== "" ||
+        validarCriancas(campoCriancas.value, campoAdultos.value) !== ""
+    ) {
+        total.textContent = "—";
+        return;
+    }
+
+    let preco = adultos * PRECO_ADULTO +
+        criancas * PRECO_CRIANCA;
+
+    if (adultos + criancas >= 5) {
+        preco *= 0.9;
+    }
+
+    total.textContent = `${preco} escudos`;
+}
+
+// 9. ATUALIZAR CONTADOR
+function atualizarContador() {
+    contador.textContent =
+        `${campoComentarios.value.length}/200 caracteres`;
+}
+
+// 10. RECOLHER DADOS DA INSCRIÇÃO
+function obterDadosFormulario() {
+    const adultos = Number(campoAdultos.value);
+    const criancas = Number(campoCriancas.value);
+
+    let preco = adultos * PRECO_ADULTO +
+        criancas * PRECO_CRIANCA;
+
+    if (adultos + criancas >= 5) {
+        preco *= 0.9;
+    }
+
+    return {
+        nome: campoNome.value.trim(),
+        email: campoEmail.value,
+        telefone: campoTelefone.value,
+        data: campoData.value,
+        adultos: adultos,
+        criancas: criancas,
+        pontoEncontro: campoEncontros.value,
+        comentarios: campoComentarios.value,
+        total: preco
+    };
+}
+
+// 11. DESENHAR LISTA DE INSCRIÇÕES
+function desenharLista() {
+    listaInscricoes.replaceChildren();
+
+    inscricoes.forEach((inscricao, indice) => {
+        const item = document.createElement("li");
+        const texto = document.createElement("span");
+        const botao = document.createElement("button");
+
+        texto.textContent =
+            `${inscricao.nome} - ${inscricao.adultos} adultos e ` +
+            `${inscricao.criancas} crianças - ${inscricao.data} - ` +
+            `${inscricao.pontoEncontro} - ${inscricao.total} escudos`;
+
+        botao.textContent = "Remover";
+        botao.type = "button";
+
+        botao.addEventListener("click", () => {
+            inscricoes.splice(indice, 1);
+            desenharLista();
+        });
+
+        item.append(texto, botao);
+        listaInscricoes.appendChild(item);
+    });
+
+    semInscricoes.hidden = inscricoes.length !== 0;
+}
+
+// 12. EVENTOS BLUR E INPUT
+campos.forEach((campo) => {
+    campo.addEventListener("blur", () => {
+        mostrarErro(campo, obterErro(campo));
+    });
+
+    campo.addEventListener("input", () => {
+        if (campo.hasAttribute("aria-invalid")) {
+            mostrarErro(campo, obterErro(campo));
+        }
+    });
+
+    campo.addEventListener("change", () => {
+        mostrarErro(campo, obterErro(campo));
+    });
+});
+
+// 13. ATUALIZAR PREÇO E CONTADOR
+campoAdultos.addEventListener("input", atualizarPreco);
+campoCriancas.addEventListener("input", atualizarPreco);
+campoComentarios.addEventListener("input", atualizarContador);
+
+// 14. ENVIAR FORMULÁRIO
+formulario.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    mensagem.textContent = "";
+
+    if (!validarTodos()) {
+        return;
+    }
+
+    const dados = obterDadosFormulario();
+
+    inscricoes.push(dados);
+
+    desenharLista();
+
+    mensagem.textContent =
+        `Obrigado, ${dados.nome}! A inscrição foi registada.`;
+
+    formulario.reset();
+
+    campos.forEach((campo) => {
+        mostrarErro(campo, "");
+    });
+
+    atualizarPreco();
+    atualizarContador();
+});
+
+// 15. INICIALIZAR
+atualizarPreco();
+atualizarContador();
+desenharLista();
+
+    

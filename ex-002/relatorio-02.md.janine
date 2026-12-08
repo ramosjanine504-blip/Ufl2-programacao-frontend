@@ -1,0 +1,18 @@
+O resto da divisão
+Resposta:  
+17 % 3 dá 2. O operador % devolve o resto da divisão inteira: 17 a dividir por 3 dá 5 (porque 5 × 3 = 15) e sobram 2. Para saber se um número é par, calcula-se numero % 2. Se o resto for 0, o número é par (numero % 2 === 0). Se for 1, é ímpar.
+
+Igualdade
+Resposta: 
+"5" == 5 dá true porque o == compara apenas o valor e converte os tipos automaticamente (o texto "5" passa a número antes de comparar). O "5" === 5 dá false porque o === compara o valor e o tipo, e um texto (string) não é do mesmo tipo que um número (number). Usamos o === porque é mais seguro: evita conversões escondidas e resultados inesperados, e obriga-nos a ter os dados com o tipo certo.
+
+E e OU
+Resposta: 
+A regra da metade do preço aplica-se quando uma de duas condições é verdadeira (por exemplo, passageiro com idade abaixo do limite ou acima do limite). Com || (OU), basta uma condição ser verdadeira. Com && (E), as duas teriam de ser verdadeiras ao mesmo tempo, e isso é impossível: ninguém é ao mesmo tempo muito novo e muito velho. Por isso o && nunca daria desconto a ninguém.
+
+if ou switch
+Resposta:
+ O destino da hiace fica melhor num switch porque estamos a comparar uma única variável com valores exatos (Praia, Mindelo, Assomada...). O switch com case fica mais limpo e legível, e o default trata os destinos que não existem. A classificação da pauta fica melhor num if com else if porque se trabalha com intervalos de valores (nota >= 9.5, nota >= 14, etc.), e o switch só compara igualdades exatas. O if / else if permite usar operadores como >= e <, e as condições são avaliadas pela ordem em que as escrevemos.
+
+Validar
+Resposta: Se não validássemos a nota e o utilizador escrevesse dezassete, o Number("dezassete") ou o parseFloat("dezassete") daria NaN (Not a Number). Como qualquer comparação com NaN dá false (NaN >= 10 é false, NaN < 10 também), a pauta ia ignorar todos os if e cair no último else. O aluno apareceria com uma classificação errada (por exemplo "Reprovado") sem qualquer aviso. Validar com isNaN(nota) e verificar o intervalo (por exemplo, entre 0 e 20) permite mostrar uma mensagem de erro em vez de um resultado errado.
